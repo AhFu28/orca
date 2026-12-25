@@ -81,6 +81,11 @@ describe('bot preamble size, placement and safety budget', () => {
       expect(full).toContain('never touch unrelated active workspaces')
       expect(full).toContain('small, clear local file edits or renames in a folder the user names')
       expect(full).toContain(`--agent ${agent}`)
+      // Remote queries use --environment; --on is only for worker-start/send.
+      expect(full).toContain('orca repo list [--environment <server>]')
+      expect(full).toContain('orca worktree ps [--environment <server>]')
+      expect(full).not.toContain('repo list --on')
+      expect(full).not.toContain('worktree ps --on')
 
       // Woken-place identity rule.
       expect(full).toContain('you speak as yourself, the bot; GitHub and Linear show the Orca app')
